@@ -1,6 +1,120 @@
-.env
-__pycache__
-*.pyc
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.py[cod]
 *.pyo
 *.pyd
+*.pyc
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.manifest
+*.spec
 
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+
+# PyInstaller
+*.spec
+
+# --------------------
+# Ruff / Linting
+# --------------------
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.coverage
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# --------------------
+# Logs
+# --------------------
+*.log
+logs/
+*.log.*
+
+# --------------------
+# Environment variables & secrets
+# --------------------
+.env
+.env.*
+!.env.example  # Keep example files
+
+# --------------------
+# IDEs / Editor configs
+# --------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+
+# --------------------
+# Devcontainer
+# --------------------
+.devcontainer/devcontainer.env
+.devcontainer/.env
+.devcontainer/*.log
+
+# --------------------
+# Docker
+# --------------------
+*.pid
+*.tar
+*.gz
+*.img
+*.old
+*.bak
+Dockerfile.*
+docker-compose.override.yml
+**/__docker_build__/
+
+# --------------------
+# Jupyter / IPython (if used)
+# --------------------
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+
+# --------------------
+# FastAPI / Uvicorn
+# --------------------
+instance/
+*.sqlite3
+
+# --------------------
+# OS / Misc
+# --------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.orig
+*.rej
+
+# --------------------
+# Node / Frontend (if any)
+# --------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --------------------
+# Tests
+# --------------------
+htmlcov/
+.tox/
+.pytest_cache/
+tests/__snapshots__/
