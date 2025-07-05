@@ -19,14 +19,19 @@
         "ms-python.python",
         "ms-python.vscode-pylance",
         "charliermarsh.ruff",
-        "eamodio.gitlens"
+        "eamodio.gitlens",
+        "njpwerner.autodocstring"
       ]
     },
     "settings": {
       "python.pythonPath": "/usr/local/bin/python",
       "python.analysis.typeCheckingMode": "basic",
       "editor.formatOnSave": true,
-      "editor.defaultFormatter": "ms-python.python",
+      "editor.defaultFormatter": "charliermarsh.ruff",
+      "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+      },
       "ruff.linting.enabled": true,
       "gitlens.advanced.messages": {
         "suppressShowKeyBindingsNotice": true
