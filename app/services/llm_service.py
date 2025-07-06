@@ -1,7 +1,8 @@
 import os
 from typing import Literal
-from langchain.chat_models import ChatOpenAI, ChatGroq
-from langchain.chat_models.openai import ChatOpenAI as TogetherOpenAI
+from langchain_community.chat_models import ChatOpenAI
+from langchain_groq import ChatGroq
+from langchain_community.chat_models import ChatOpenAI as TogetherOpenAI
 from langchain.schema import HumanMessage
 
 
