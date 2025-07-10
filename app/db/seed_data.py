@@ -1,7 +1,8 @@
 import os
 import random
-from faker import Faker
+
 import psycopg2
+from faker import Faker
 
 fake = Faker()
 
@@ -56,13 +57,15 @@ def seed():
 
             # Clear existing data
             cur.execute(
-                "TRUNCATE shipments, order_items, orders, products, customers RESTART IDENTITY CASCADE;"
+                """TRUNCATE shipments, order_items, orders, products, customers RESTART
+                 IDENTITY CASCADE;"""
             )
 
             # Insert customers
             for i in range(1, NUM_CUSTOMERS + 1):
                 cur.execute(
-                    "INSERT INTO customers (id, name, email, region) VALUES (%s, %s, %s, %s);",
+                    """INSERT INTO customers (id, name, email, region)
+                    VALUES (%s, %s, %s, %s);""",
                     (
                         i,
                         fake.name(),
@@ -85,13 +88,12 @@ def seed():
             # Insert orders
             for i in range(1, NUM_ORDERS + 1):
                 cur.execute(
-                    "INSERT INTO orders (id, customer_id, order_date, status) VALUES (%s, %s, %s, %s);",
+                    """INSERT INTO orders (id, customer_id, order_date, status)
+                     VALUES (%s, %s, %s, %s);""",
                     (
                         i,
                         random.randint(1, NUM_CUSTOMERS),
-                        fake.date_between(
-                            start_date="-120d", end_date="today"
-                        ),
+                        fake.date_between(start_date="-120d", end_date="today"),
                         random.choice(ORDER_STATUSES),
                     ),
                 )
@@ -101,7 +103,8 @@ def seed():
             for order_id in range(1, NUM_ORDERS + 1):
                 for _ in range(random.randint(1, MAX_ORDER_ITEMS_PER_ORDER)):
                     cur.execute(
-                        "INSERT INTO order_items (id, order_id, product_id, quantity, price_per_unit) VALUES (%s, %s, %s, %s, %s);",
+                        """INSERT INTO order_items (id, order_id, product_id, quantity,
+                        price_per_unit) VALUES (%s, %s, %s, %s, %s);""",
                         (
                             order_item_id,
                             order_id,
@@ -117,13 +120,12 @@ def seed():
             for order_id in range(1, NUM_ORDERS + 1):
                 if random.random() < 0.6:
                     cur.execute(
-                        "INSERT INTO shipments (id, order_id, shipped_date, tracking_number) VALUES (%s, %s, %s, %s);",
+                        """INSERT INTO shipments (id, order_id, shipped_date,
+                        tracking_number) VALUES (%s, %s, %s, %s);""",
                         (
                             shipment_id,
                             order_id,
-                            fake.date_between(
-                                start_date="-100d", end_date="today"
-                            ),
+                            fake.date_between(start_date="-100d", end_date="today"),
                             fake.uuid4(),
                         ),
                     )

@@ -4,4 +4,5 @@ psycopg2-binary
 openai
 langchain
 langchain_community
-lanchain-groq
+langchain-groq
+loguru

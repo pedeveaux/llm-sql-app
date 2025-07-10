@@ -1,3 +1,7 @@
+CREATE SCHEMA IF NOT EXISTS widgets;
+
+SET search_path TO widgets;
+
 -- Drop tables in dependency order to avoid FK issues on rebuild
 DROP TABLE IF EXISTS shipments;
 DROP TABLE IF EXISTS order_items;
@@ -44,3 +48,12 @@ CREATE TABLE shipments (
     shipped_date DATE,
     tracking_number TEXT
 );
+
+
+-- Create read_only app_user
+CREATE USER app_user WITH PASSWORD 'readonly_password';
+GRANT CONNECT ON DATABASE mydb TO app_user;
+GRANT USAGE ON SCHEMA widgets TO app_user;
+GRANT SELECT ON ALL TABLES IN SCHEMA widgets TO app_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA widgets
+GRANT SELECT ON TABLES TO app_user;
