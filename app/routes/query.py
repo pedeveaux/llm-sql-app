@@ -16,7 +16,7 @@ async def query(request: Request, question: str = Form(...)):
     logger.info(f"Generated SQL for question '{question}': {sql}")
     results = query_db(sql)
     return templates.TemplateResponse(
-        "index.html",
+        "results.html",
         {
             "request": request,
             "question": question,

@@ -9,28 +9,5 @@
 </form>
 
 <div id="result">
-  {% if sql %}
-    <h2>Generated SQL</h2>
-    <pre>{{ sql }}</pre>
-    <h2>Results</h2>
-    <table>
-      <thead>
-        <tr>
-          {% for col in results[0].keys() %}
-            <th>{{ col }}</th>
-          {% endfor %}
-        </tr>
-      </thead>
-      <tbody>
-        {% for row in results %}
-          <tr>
-            {% for value in row.values() %}
-              <td>{{ value }}</td>
-            {% endfor %}
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% endif %}
 </div>
 {% endblock %}
