@@ -16,7 +16,7 @@ async def query(request: Request, question: str = Form(...)):
     db = DatabaseService()
     sql = llm.generate_sql(question)
     formatted_sql = sqlparse.format(
-        sql,
+        sql=sql,
         reindent=True,
         keyword_case="upper",
     )
