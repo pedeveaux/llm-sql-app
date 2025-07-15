@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Request, Form
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from app.utils import query_db, logger
+from app.utils import logger
 from app.services.llm_service import LLMService
-
+from app.services.db_service import DatabaseService
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
@@ -12,9 +12,10 @@ templates = Jinja2Templates(directory="app/templates")
 @router.post("/query", response_class=HTMLResponse)
 async def query(request: Request, question: str = Form(...)):
     llm = LLMService()
+    db = DatabaseService()
     sql = llm.generate_sql(question)
     logger.info(f"Generated SQL for question '{question}': {sql}")
-    results = query_db(sql)
+    results = db.execute_query(sql)
     return templates.TemplateResponse(
         "results.html",
         {

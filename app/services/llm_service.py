@@ -14,9 +14,9 @@ You use SQL to query a PostgreSQL database. You only write SQL queries using
 
 Schema:
 - customers(id, name, email, region)
-- products(id, name, category, price)
+- products(id, name, category)
 - orders(id, customer_id, order_date, status)
-- order_items(id, order_id, product_id, quantity)
+- order_items(id, order_id, product_id, quantity, price_per_unit)
 - shipments(id, order_id, shipped_date)
 
 Relationships:

@@ -1,7 +1,6 @@
 import os
 import re
 import json
-import psycopg2
 from dotenv import load_dotenv
 from loguru import logger
 
@@ -29,42 +28,6 @@ logger.add(
 )
 
 load_dotenv()
-
-
-def get_db_connection() -> psycopg2.extensions.connection:
-    """Establish a database connection."""
-    conn = psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST", "db"),
-        user=os.getenv("POSTGRES_USER", "user"),
-        password=os.getenv("POSTGRES_PASSWORD", "password"),
-        dbname=os.getenv("POSTGRES_DB", "mydb"),
-        port=os.getenv("POSTGRES_PORT", 5432),
-    )
-    with conn.cursor() as cur:
-        cur.execute("SET search_path TO widgets;")
-    return conn
-
-
-def query_db(
-    sql: str,
-    conn: psycopg2.extensions.connection = None,
-) -> list[dict]:
-    own_conn = False
-    if conn is None:
-        conn = get_db_connection()
-        own_conn = True
-    try:
-        with conn.cursor() as cur:
-            cur.execute(sql)
-            rows = cur.fetchall()
-            colnames = [desc[0] for desc in cur.description]
-        return [dict(zip(colnames, row)) for row in rows]
-    except psycopg2.Error as e:
-        logger.error(f"SQL execution error: {e}")
-        raise ValueError(f"SQL execution error: {e}")
-    finally:
-        if own_conn:
-            conn.close()
 
 
 def sanitize_sql_response(response: str) -> str:
