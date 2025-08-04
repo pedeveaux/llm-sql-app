@@ -32,40 +32,6 @@ logger.add(
 load_dotenv()
 
 
-def sanitize_sql_response(response: str) -> str:
-    """
-    Extracts and returns the clean SQL query from an LLM response.
-    Removes markdown formatting, comments, and non-SQL text.
-    """
-    response = response.strip()
-
-    # If response is wrapped in triple backticks, extract content
-    if "```sql" in response:
-        response = re.split(r"```sql", response, flags=re.IGNORECASE)[1]
-        response = re.split(r"```", response)[0].strip()
-    elif "```" in response:
-        response = re.split(r"```", response)[1].strip()
-
-    # Remove leading markdown-style annotations or comments
-    lines = response.splitlines()
-    cleaned_lines = []
-    for line in lines:
-        line = line.strip()
-        if line.startswith("--") or line.startswith("#") or line.startswith("/*"):
-            continue  # skip comments
-        if line.startswith("**") or line.startswith("*"):
-            continue  # skip markdown
-        cleaned_lines.append(line)
-
-    sanitized = "\n".join(cleaned_lines).strip()
-
-    # Optionally, ensure it starts with SELECT
-    if not sanitized.lower().startswith("select"):
-        raise ValueError("Sanitized SQL does not appear to be a valid SELECT query.")
-
-    return sanitized
-
-
 def format_markdown_response(markdown_text: str) -> str:
     # Convert Markdown to HTML
     html = markdown.markdown(
@@ -77,3 +43,27 @@ def format_markdown_response(markdown_text: str) -> str:
     wrapped_html = f"{html}"
 
     return Markup(wrapped_html)
+
+
+def format_query_results_as_table(results: list[dict]) -> str:
+    if not results:
+        return "<p>No results found.</p>"
+
+    headers = results[0].keys()
+    table_html = "<table class='query-table'>"
+
+    # Table headers
+    table_html += "<thead><tr>"
+    for header in headers:
+        table_html += f"<th>{header.replace('_', ' ').title()}</th>"
+    table_html += "</tr></thead><tbody>"
+
+    # Table rows
+    for row in results:
+        table_html += "<tr>"
+        for value in row.values():
+            table_html += f"<td>{value}</td>"
+        table_html += "</tr>"
+
+    table_html += "</tbody></table>"
+    return Markup(table_html)
