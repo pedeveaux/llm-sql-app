@@ -20,13 +20,13 @@ def get_db_connection() -> psycopg2.extensions.connection:
 
 class DatabaseService:
     def __init__(self):
-        self.conn = get_db_connection()
+        pass
 
     def execute_query(self, sql: str) -> list[dict]:
         """Execute a SQL query and return the results as a list of
         dictionaries."""
         try:
-            with self.conn.cursor(cursor_factory=RealDictCursor) as cur:
+            with get_db_connection().cursor(cursor_factory=RealDictCursor) as cur:
                 logger.info(f"Executing SQL: {sql}")
                 cur.execute(sql)
                 return cur.fetchall()
@@ -34,5 +34,7 @@ class DatabaseService:
             logger.error(f"SQL execution error: {e}")
             raise ValueError(f"SQL execution error: {e}")
         finally:
-            if self.conn:
-                self.conn.close()
+            if cur:
+                cur.close()
+            if get_db_connection():
+                get_db_connection().close()

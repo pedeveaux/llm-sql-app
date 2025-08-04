@@ -3,30 +3,70 @@ from typing import Literal
 from langchain_groq import ChatGroq
 from langchain_community.chat_models import ChatOpenAI as TogetherOpenAI
 
-from app.utils import sanitize_sql_response, logger
+from app.utils import logger
 
-LLM_SYSTEM_PROMPT = """You are a business analyst at a company that sells widgets
-online. Your job is to help stakeholders answer questions about customers,
-orders, revenue, and fulfillment.
-
-You use SQL to query a PostgreSQL database. You only write SQL queries using
- the schema provided. You never make up columns or tables that don't exist.
+SQL_GENERATION_PROMPT = """You are a business intelligence analyst for an online widget
+retailer.
+Using only the schema below, write a single, valid PostgreSQL SELECT statement.
+Do not include explanations, comments, or formatting.
 
 Schema:
-- customers(id, name, email, region)
-- products(id, name, category)
-- orders(id, customer_id, order_date, status)
-- order_items(id, order_id, product_id, quantity, price_per_unit)
-- shipments(id, order_id, shipped_date)
+customers(id, name, email, region)
+products(id, name, category)
+orders(id, customer_id, order_date, status)
+order_items(id, order_id, product_id, quantity, price_per_unit)
+shipments(id, order_id, shipped_date)
 
 Relationships:
-- customers.id = orders.customer_id
-- orders.id = order_items.order_id
-- products.id = order_items.product_id
-- orders.id = shipments.order_id
+customers.id = orders.customer_id
+orders.id = order_items.order_id
+products.id = order_items.product_id
+orders.id = shipments.order_id
 
-Respond with only a valid SQL SELECT query.
-Do not include explanation or formatting.
+Guidelines:
+- List explicit columns; avoid SELECT *.
+- Use table aliases (e.g., c, o, oi).
+- Ensure the query runs without syntax errors in PostgreSQL.
+- If no rows match, the query should still execute and return zero records.
+- Respond with exactly one SQL statement as plain text.
+
+Here are some examples of questions and good answers:
+Example 1
+Question:
+What is the total revenue per region for orders placed in 2024?
+
+Answer:
+SELECT
+  c.region,
+  SUM(oi.quantity * oi.price_per_unit) AS total_revenue
+FROM
+  customers AS c
+  JOIN orders AS o ON c.id = o.customer_id
+  JOIN order_items AS oi ON o.id = oi.order_id
+WHERE
+  o.order_date BETWEEN '2024-01-01' AND '2024-12-31'
+GROUP BY
+  c.region
+ORDER BY
+  total_revenue DESC;
+
+Example 2
+Question:
+List the top 5 products by total units sold across all time.
+
+Answer:
+SELECT
+  p.name AS product_name,
+  SUM(oi.quantity) AS total_units_sold
+FROM
+  products AS p
+  JOIN order_items AS oi ON p.id = oi.product_id
+GROUP BY
+  p.name
+ORDER BY
+  total_units_sold DESC
+LIMIT
+  5;
 """
 
 
@@ -53,22 +93,34 @@ class LLMService:
                     groq_api_key=os.getenv("GROQ_API_KEY"),
                 )
 
-    def ask(self, prompt: str) -> str:
-        messages = [
-            {"role": "system", "content": LLM_SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
-        ]
-
-        logger.info(f"LLM prompt: {prompt}")
-        response = self.model.invoke(messages)
-        raw = response.content.strip()
-        logger.info(f"LLM response: {raw}")
-        return sanitize_sql_response(raw)
-
     def generate_sql(self, question: str) -> str:
         """Generate a SQL query from a natural language question."""
+        messages = [
+            {"role": "system", "content": SQL_GENERATION_PROMPT},
+            {"role": "user", "content": question},
+        ]
+        try:
+            response = self.model.invoke(messages)
+            sql = response.content.strip()
+            logger.info(f"Generated SQL: {sql}")
+            return sql
+        except Exception as e:
+            logger.error(f"Error generating SQL: {e}")
+            raise ValueError(f"Error generating SQL: {e}")
 
-        if not question:
-            raise ValueError("Question cannot be empty")
-        prompt = f"Write a safe read-only SQL query to answer: '{question}'"
-        return self.ask(prompt)
+    def analyze_results(self, question: str, sql: str, results: list[dict]) -> str:
+        """Analyze the results of a SQL query."""
+        messages = [
+            {"role": "system", "content": "You are an expert data analyst."},
+            {"role": "user", "content": f"Question: {question}"},
+            {"role": "user", "content": f"SQL: {sql}"},
+            {"role": "user", "content": f"Results: {results}"},
+        ]
+        try:
+            response = self.model.invoke(messages)
+            analysis = response.content.strip()
+            logger.info(f"Analysis: {analysis}")
+            return analysis
+        except Exception as e:
+            logger.error(f"Error analyzing results: {e}")
+            raise ValueError(f"Error analyzing results: {e}")

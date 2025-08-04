@@ -127,3 +127,24 @@ tr:last-child td {
   word-break: break-word;
   box-shadow: 0 2px 8px rgba(44, 62, 80, 0.04);
 }
+
+.analysis-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: sans-serif;
+}
+
+.analysis-box h2, .analysis-box strong {
+  color: #1a202c;
+}
+
+.analysis-box p {
+  margin-bottom: 0.75rem;
+}
+
+.analysis-box ul, .analysis-box ol {
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}

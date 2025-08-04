@@ -3,6 +3,8 @@ import re
 import json
 from dotenv import load_dotenv
 from loguru import logger
+import markdown
+from markupsafe import Markup
 
 # Remove default handler to avoid duplicate logs
 logger.remove()
@@ -62,3 +64,16 @@ def sanitize_sql_response(response: str) -> str:
         raise ValueError("Sanitized SQL does not appear to be a valid SELECT query.")
 
     return sanitized
+
+
+def format_markdown_response(markdown_text: str) -> str:
+    # Convert Markdown to HTML
+    html = markdown.markdown(
+        text=markdown_text.strip(),
+        output_format="xhtml",
+        extensions=["fenced_code", "tables", "nl2br", "sane_lists"],
+    )
+
+    wrapped_html = f"{html}"
+
+    return Markup(wrapped_html)

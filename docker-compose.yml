@@ -13,7 +13,7 @@ services:
         condition: service_healthy
     env_file:
       - .env
-    command: ./start.sh
+    command: sleep infinity
     
   db:
     image: postgres:17

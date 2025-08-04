@@ -31,7 +31,7 @@ This is a web application that lets you ask business questions about your widget
    git clone <repo-url>
    cd <repo-directory>
    ```
-2. Copy `.env.example` to `.env` and fill in your database and API keys.
+2. Copy `template-env.txt` to `.env` and fill in your database and API keys.
 3. Build and start the app:
    ```bash
    docker-compose up --build

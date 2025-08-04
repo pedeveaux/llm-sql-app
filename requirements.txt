@@ -6,4 +6,6 @@ langchain
 langchain_community
 langchain-groq
 loguru
+markdown
 sqlparse
+sse_starlette

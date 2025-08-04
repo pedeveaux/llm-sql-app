@@ -1,0 +1,27 @@
+LLM_TEMPERATURE=0
+LLM_PROVIDER=together
+
+# API keys
+
+TOGETHER_API_KEY=your_together_api_key_here
+
+GROQ_API_KEY=your_groq_api_key_here
+
+# Model configuration
+GROQ_MODEL=llama-3.3-70b-versatile
+TOGETHER_MODEL=meta-llama/Llama-Vision-Free
+
+
+# Database configuration
+POSTGRES_PORT=5432
+POSTGRES_USER=user
+POSTGRES_PASSWORD=password
+POSTGRES_DB=mydb
+POSTGRES_HOST=db
+
+LLM_DB_USER=app_user
+LLM_DB_PASSWORD=readonly_password
+
+# Application configuration
+APP_PORT=8086
+ENVIRONMENT=development

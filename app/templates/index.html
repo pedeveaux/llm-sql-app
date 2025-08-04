@@ -2,12 +2,24 @@
 
 {% block content %}
 <h1>Ask a question about your data</h1>
-
-<form hx-post="/query" hx-target="#result" method="post">
-  <input type="text" name="question" value="{{ question or '' }}" required />
+<!-- 1) The form just kicks off the SSE connection -->
+<form id="query-form"
+      hx-post="/query"
+      hx-target="#sse-container"
+      hx-swap="outerHTML"
+    >
+  <input type="text" name="question" required>
   <button type="submit">Ask</button>
 </form>
 
-<div id="result">
+<!-- 2) One div for progress messages -->
+<div
+  id="progress"
+  hx-trigger="sse:stage"
+  hx-swap="innerHTML"
+>
+  <!-- will be replaced by each "stage" event's data -->
 </div>
+  <!-- Placeholder that gets replaced by /query response -->
+  <div id="sse-container"></div>
 {% endblock %}
