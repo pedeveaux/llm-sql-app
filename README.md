@@ -1,6 +1,9 @@
 # Widget Analytics App
 
-This is a web application that lets you ask business questions about your widget sales data using natural language. The app uses an LLM (Large Language Model) to generate SQL queries, executes them against a PostgreSQL database, and displays the results in a user-friendly table.
+This is a web application that lets you ask business questions about your widget sales
+data using natural language. The app uses an LLM (Large Language Model) to generate SQL
+queries, executes them against a PostgreSQL database, and displays the results in a
+user-friendly table.
 
 ## Features
 - Ask questions about customers, orders, products, and shipments

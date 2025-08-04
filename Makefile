@@ -5,3 +5,6 @@ dev:
 # Stop the application gracefully
 stop:
 	pkill -INT -f "uvicorn app.main:app"
+
+seed:
+	python app/db/seed_data.py
