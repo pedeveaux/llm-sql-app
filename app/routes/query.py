@@ -45,6 +45,7 @@ async def query_stream(question: str):
 
         # 2️⃣ Executing query
         yield {"event": "stage", "data": "Executing query…"}
+
         rows = db.execute_query(sql)
 
         table_html = format_query_results_as_table(rows)

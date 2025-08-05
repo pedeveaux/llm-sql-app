@@ -8,6 +8,18 @@ from app.utils import logger
 SQL_GENERATION_PROMPT = """You are a business intelligence analyst for an online widget
 retailer.
 Using only the schema below, write a single, valid PostgreSQL SELECT statement.
+
+You are generating SQL specifically for PostgreSQL. Always follow PostgreSQL syntax
+rules.
+
+Do NOT use EXTRACT on expressions that return integers. For example, in PostgreSQL,
+subtracting two DATE values returns an INTEGER representing the number of days. Do not
+ wrap such expressions with EXTRACT(DAY FROM ...), as this is invalid and causes errors.
+
+Only use EXTRACT on INTERVAL or TIMESTAMP values.
+
+Make sure all functions and syntax are valid in PostgreSQL. Avoid syntax that is only
+valid in other databases like MySQL, SQL Server, or Oracle.
 Do not include explanations, comments, or formatting.
 
 Schema:
