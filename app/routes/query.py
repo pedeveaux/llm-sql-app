@@ -5,7 +5,11 @@ from sse_starlette.sse import EventSourceResponse
 from app.services.db_service import DatabaseService
 from app.services.llm_service import LLMService
 
-from app.utils import format_markdown_response, format_query_results_as_table, highlight_sql
+from app.utils import (
+    format_markdown_response,
+    format_query_results_as_table,
+    highlight_sql,
+)
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
