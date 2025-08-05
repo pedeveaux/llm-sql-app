@@ -1,10 +1,13 @@
 import os
-import re
 import json
 from dotenv import load_dotenv
 from loguru import logger
 import markdown
 from markupsafe import Markup
+from pygments import highlight
+from pygments.lexers.sql import SqlLexer
+from pygments.formatters import HtmlFormatter
+
 
 # Remove default handler to avoid duplicate logs
 logger.remove()
@@ -67,3 +70,17 @@ def format_query_results_as_table(results: list[dict]) -> str:
 
     table_html += "</tbody></table>"
     return Markup(table_html)
+
+
+def highlight_sql(sql: str) -> str:
+    """Generates syntax highlighted SQL code. Highlighting is implemented via CSS
+      classes.
+
+    Args:
+        sql (str): SQL string to highlight
+
+    Returns:
+        str: HTML string with highlighted SQL code and CSS classes
+    """
+    formatter = HtmlFormatter(nowrap=True)
+    return f"<pre class='highlight'><code>{highlight(sql, SqlLexer(), formatter)}</code></pre>" # noqa: E501

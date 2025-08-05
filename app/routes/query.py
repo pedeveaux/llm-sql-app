@@ -5,7 +5,7 @@ from sse_starlette.sse import EventSourceResponse
 from app.services.db_service import DatabaseService
 from app.services.llm_service import LLMService
 
-from app.utils import format_markdown_response, format_query_results_as_table
+from app.utils import format_markdown_response, format_query_results_as_table, highlight_sql
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
@@ -32,7 +32,12 @@ async def query_stream(question: str):
             reindent=True,
             keyword_case="upper",
         )
-        yield {"event": "sql", "data": f"<h3>SQL Query:</h3>\n{formatted}"}
+
+        formatted = highlight_sql(formatted)
+        yield {
+            "event": "sql",
+            "data": f"<h3>SQL Query:</h3>\n{formatted}",
+        }
 
         # 2️⃣ Executing query
         yield {"event": "stage", "data": "Executing query…"}
@@ -43,7 +48,7 @@ async def query_stream(question: str):
 
         # 3️⃣ Analyzing results
         yield {"event": "stage", "data": "Analyzing results…"}
-        
+
         raw_analysis = llm.analyze_results(question=question, sql=sql, results=rows)
         analysis = format_markdown_response(raw_analysis)
         yield {"event": "analysis", "data": f"<h3>Analysis:</h3>\n{analysis}"}

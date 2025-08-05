@@ -1,15 +1,15 @@
 
 <!-- This div connects to the SSE stream -->
 
-
+<link rel="stylesheet" href="/static/pygments.css">
 <div id="sse-container" hx-ext="sse" sse-connect="/query/stream?question={{ question | urlencode }}" sse-close="done">
 
      <!-- Will be replaced by each "stage" event's data -->
      <div id="progress" sse-swap="stage">
      </div>
 
-     <pre id="sql" sse-swap="sql">
-     </pre>
+     <div id="sql" sse-swap="sql">
+     </div>
 
      <div id="results" sse-swap="results">
      </div>
